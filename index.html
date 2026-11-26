@@ -283,7 +283,7 @@ var PHASES = [
    weights; 4 and 8 also run at two-thirds of the sets and carry the stair
    benchmark. */
 var POST_PHASES = [
-  {w:1, name:"Ramp",    hold:true,  note:"First week back. Last-logged loads, no jumps, three sets on the main lifts. Travel week: Wednesday 25 Nov and Saturday 28 Nov are flight days (off), and Malvern has no gym, so Thursday is an optional easy elliptical and Friday is off. Missed sessions are absorbed, not repaid. No progression gates."},
+  {w:1, name:"Ramp",    hold:true,  note:"First week back. Last-logged loads, no jumps, three sets on the main lifts. Travel week: Wednesday 25 Nov and Saturday 28 Nov are flight days (off), Thursday was an optional easy elliptical, and Friday is Lower B at the Malvern gym. Missed sessions are absorbed, not repaid. No progression gates."},
   {w:2, name:"Build",   hold:false, note:"Full lifting template and double progression. The quality sessions stay ramp-size this week (Wednesday 3 interval reps, Saturday 50 flights at L8); they are the first intensity since late October. No stair gates yet."},
   {w:3, name:"Build",   hold:false, note:"Full template. The stair gates begin."},
   {w:4, name:"Deload",  hold:true,  note:"Two-thirds of the sets, same weights. Wednesday intervals are short. The stair benchmark (a timed 100 flights at L8) is on Friday 18 Dec, on the home StairMaster, because Saturday is the drive to Ames; Lower B is dropped this week."},
@@ -429,8 +429,8 @@ var LOWER_B_G = [
     {why:"Direct glute work that doesn't tire the quads the day before Saturday's tempo."})
 ];
 /* Hamstring step from post week 7 (Beck, 2026-11-18): long-lever single-leg bridge hold, gated on
-   the last three logged Friday holds being quiet (12/4, 12/11, 1/1 — travel removed 11/27, 12/18
-   and 12/25). Bridge walk-outs wait for the next block. */
+   the last three logged Friday holds being quiet (12/4, 12/11, 1/1 — travel removed 12/18 and
+   12/25; 11/27 now runs at the Malvern gym but falls outside the last three). Bridge walk-outs wait for the next block. */
 var LOWER_B_G7 = LOWER_B_G.map(function(x){
   if(x.id !== "bh") return x;
   return P(ex("bh","Single-leg bridge hold — long lever (gated)",3,"30–45 s / side",
@@ -603,7 +603,7 @@ var SHOULDER_MIN = 5, HLR_MIN = 3, CALF_MIN = 3;
 var CALF_DAILY = ex("crx","Standing calf raise",2,"12–15","Machine, or bodyweight off a step edge if none free","Full stretch at the bottom, pause at the top.",V.cr);
 
 /* Per-date overrides (Beck, 2026-11-18). Travel days are off. Malvern (Thanksgiving)
-   has an elliptical but no gym. Wk 4's benchmark moves off the Ames drive day. */
+   has an elliptical and, it turns out, a gym (Beck, 2026-11-26). Wk 4's benchmark moves off the Ames drive day. */
 var TRAVEL = {
   "2026-11-25":"Flight to Philadelphia (WN 246, MDW 12:50 PM). Quality #1 and Core A are dropped, not repaid.",
   "2026-11-28":"Flight home (WN 1181, PHL 7:10 PM ET). Quality #2 and the weekend core and yoga are dropped, not repaid.",
@@ -621,8 +621,10 @@ var POST_OVERRIDE = {
     note:"Repeat of Thursday — only if this morning you feel the same or better than yesterday. Worse or more drained: rest, and the plan picks up Monday. Same session, no extra minutes. Same stop signs: chest pain or pressure, a racing or irregular heartbeat, dizziness, or breathlessness out of proportion to the pace — stop and skip the steam room."},
   "2026-11-21":{session:true, gym:null, stair:"p-return", stretch:true, steam:true,
     note:"Repeat of Thursday — only if this morning you feel the same or better than yesterday. Worse or more drained: rest, and the plan picks up Monday. Same session, no extra minutes: Monday's Lower A is the next step up. Same stop signs: chest pain or pressure, a racing or irregular heartbeat, dizziness, or breathlessness out of proportion to the pace — stop and skip the steam room."},
-  "2026-11-26":{gym:null, stair:"p-ellip", noDaily:true, note:"Thanksgiving in Malvern: no gym. An easy elliptical session is optional. Upper B is dropped, not repaid."},
-  "2026-11-27":{gym:null, stair:"p-off",   noDaily:true, note:"Malvern, no gym. Lower B is dropped, not repaid."},
+  "2026-11-26":{gym:null, stair:"p-ellip", noDaily:true, note:"Thanksgiving in Malvern. An easy elliptical session is optional. (Beck found a gym after all and did easy stairs and part of Upper B — it's in the log.)"},
+  /* 2026-11-27: override removed (Beck, 2026-11-26) — Malvern has a gym with a leg press, glute
+     drive and hip abduction, so Friday runs the normal week-1 Lower B (main lifts capped at 3 sets). */
+  "2026-11-27":{note:"Malvern gym. Week-1 ramp: last-logged loads, no jumps."},
   "2026-12-18":{gym:null, stair:"p-tempo", note:"Benchmark day, moved here from Saturday (the Ames drive). Use the home StairMaster so it compares with the 20 Sep reference. Lower B is dropped this deload week."},
   "2026-12-21":{note:"Ames gym. Swap in the same movement pattern if a machine is missing."},
   "2026-12-26":{note:"Baltimore gym. If there is no stair machine: 30 minutes on the incline treadmill at RPE 7 or lower instead of the tempo."},
@@ -2014,7 +2016,7 @@ function boot(){
 }
 /* Keep BUILD in step with CACHE in sw.js. The footer shows both; if they
    differ the page is stale and the new version is still on its way. */
-var BUILD = "v36";
+var BUILD = "v37";
 function showCacheVersion(){
   if(!("caches" in window)) return;
   caches.keys().then(function(keys){
