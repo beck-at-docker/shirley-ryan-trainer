@@ -312,7 +312,13 @@ var V = {
   f4s:"https://www.youtube.com/watch?v=-g0nuyTHMrI", cls:"https://www.youtube.com/watch?v=TXVLJ3WH8Zg",
   cps:"https://www.youtube.com/watch?v=eqVMAPM00DM",
   clr:"https://www.youtube.com/watch?v=qitQHqNZbeM", clrs:"https://www.youtube.com/watch?v=4CCt1A8x9Ag",   // lateral raise, oembed-checked 2026-11-18
-  yoga:"https://www.youtube.com/watch?v=LNOucekw2co", yogas:"https://www.youtube.com/watch?v=vhLbp8ibmEE"
+  yoga:"https://www.youtube.com/watch?v=LNOucekw2co", yogas:"https://www.youtube.com/watch?v=vhLbp8ibmEE",
+  /* oembed-checked 2026-11-30 (Beck: every exercise without a video gets one) */
+  spl:"https://www.youtube.com/watch?v=1I9JZz8iNFA",  hlr:"https://www.youtube.com/watch?v=0BmrlKCfTPU",
+  sir:"https://www.youtube.com/watch?v=7bJ6YN6300o",  ptr:"https://www.youtube.com/watch?v=tdTpZPgY7gc",
+  wss:"https://www.youtube.com/watch?v=qtblVwEz2a8",  sp:"https://www.youtube.com/watch?v=0M-erHBl48U",
+  sc:"https://www.youtube.com/watch?v=CgJup_IrnCw",   fpl:"https://www.youtube.com/watch?v=xvYrhBNrm_Y",
+  cur:"https://www.youtube.com/watch?v=pEVXvlVKm80",  beb:"https://www.youtube.com/watch?v=PnQhbvIQVKw"
 };
 
 function ex(id,n,sets,reps,setup,cue,v,flag){
@@ -360,8 +366,8 @@ var FULL = [
 ];
 var CORE = [
   ex("db","Dead bug",3,"10 / side","Floor","Ribs down, low back flat. Slow.",V.db),
-  ex("sp","Side plank",3,"30 s / side","Floor","Hips stacked, don't sag.",null),
-  ex("sc","Suitcase carry",3,"40 m","One dumbbell","Don't lean away from the weight.",null),
+  ex("sp","Side plank",3,"30 s / side","Floor","Hips stacked, don't sag.",V.sp),
+  ex("sc","Suitcase carry",3,"40 m","One dumbbell","Don't lean away from the weight.",V.sc),
   ex("bh","Bridge hold (isometric)",3,"20–30 s","Floor, knees bent, feet flat, heels dug in. Two legs first.","Press the heels into the floor, lift the hips to a straight line from knees to shoulders, and hold. Effort about 5/10: hamstrings working, never tugging. Rest 45 s. Stages: Thu 10/15 two legs 3 × 20 s. Tue 10/20 two legs 3 × 30 s, then if quiet one 10 s single-leg test per side with hips level. Tue 10/27 single-leg 2 × 15–20 s per side, only if 10/20 left nothing the next day. Nothing new in week 7.",null,"Stop on anything sharp, or a tug in the back of the thigh that lingers into the next day. If one side feels different from the other, note which.")
 ];
 /* ---------- post-SkyRise block (post-event-plan.md) ----------
@@ -371,13 +377,13 @@ function P(x, extra){ for(var k in extra) x[k]=extra[k]; return x; }
 
 var LOWER_A = [
   P(ex("lp","Leg press",4,"6–8","Heavy, controlled. Not to failure.","Knees track over toes. Never lock them out, lower back flat at the bottom.",V.lp),
-    {why:"The main quad lift of the block. With stairs down to four days, the quads can finally be trained for strength rather than just maintained."}),
+    {}),
   P(ex("msq","Machine squat",3,"8","Hack, pendulum or similar squat machine. Start light and learn the pattern.","Feet where the knees track over the toes, chest tall, controlled lowering. Stop a rep short while it's new.",
        "https://www.youtube.com/watch?v=fE5BWPy7uRc",
        "Take the setup from the video, not the depth. Go only as deep as your lower back stays flat on the pad. Alternate video: https://www.youtube.com/watch?v=hglQExHCM9Q"),
-    {why:"Adds a squat pattern to the leg press, trained on a machine so the shoulder and lower back aren't the limit."}),
+    {}),
   P(ex("be","45° back extension",3,"8–12","Hip-hinge style, spine neutral. Hold a plate once bodyweight is easy.","Hinge at the hip, neutral spine. Add a plate when all sets hit the top.",V.be),
-    {why:"Strengthens the lower back and hips that hold a hinged-forward posture, and loads the hamstrings gently without a curl."})
+    {})
 ];
 var UPPER_A_P = [
   ex("csr","Chest-supported row",4,"6–10","Plate-loaded, neutral grip","Drive elbows back, not up. Pause a beat at the top.",V.csr),
@@ -395,7 +401,8 @@ var UPPER_B_P = [
   ex("sar","Single-arm row",3,"8–10 / side","Cable or machine","Let the shoulder blade travel at the bottom, then pull.",V.sar),
   /* Straight-arm pulldown dropped 2026-11-18 (Beck): Thursday has to finish by 5:15, and it overlaps the lat pulldown most. */
   ex("rpd","Reverse pec deck",3,"15","Machine","Light. Thumbs up, squeeze the rear delts.",V.rpd),
-  ex("cur","Incline DB or cable curl",2,"10–12","—","No swinging.",null),
+  ex("cur","Cable curl (or incline DB curl)",2,"10–12","Low cable, bar or single handle. Incline dumbbell is the alternative.","No swinging. Elbows stay at your sides.",V.cur,
+     "On the incline bench, keep it shallow so the arms hang no further back than the body: a deep stretch behind the torso line is out for the shoulder."),
   ex("rp","Rope pushdown",2,"12–15","Cable — not dips","Elbows locked to your sides.",V.rp),
   ex("fp2","Face pull",3,"15–20","Cable","Same as Tuesday. Every upper day.",V.fp)
 ];
@@ -404,29 +411,30 @@ var UPPER_B_P = [
    back extension. Lower B: kickback replaces the moderate leg press. */
 var LOWER_A_G = [
   P(ex("lp","Leg press",3,"6–8","Heavy, controlled. Not to failure.","Knees track over toes. Never lock them out, lower back flat at the bottom.",V.lp),
-    {why:"The main quad lift. Down to three sets from week 2 to make room for the split squat."}),
+    {}),
   LOWER_A[1],
   P(ex("bss","Bulgarian split squat",3,"8–10 / side","Rear foot on a bench, a long step forward. Bodyweight or light dumbbells; start light while the pattern is new.","Lean the torso slightly forward, keep the front shin fairly vertical, and sink straight down until the glute stretches. Drive up through the whole front foot.",V.bss,
        "New exercise: learn the pattern before adding load. Ease off if the front knee or the back of the thigh complains."),
-    {why:"Loads the glutes in their stretched position with little hamstring load — the job an RDL would do, without the hamstring risk."}),
-  P(ex("be","45° back extension",3,"8–12","Glute bias: feet turned out, pad just below the hip crease. Hold a plate once bodyweight is easy.","Upper back slightly rounded, chin tucked. Squeeze the glutes to come up; stop at a straight line, don't arch the lower back.",V.be),
-    {why:"Same lift, set up so the glutes rather than the lower back do the work."}),
+    {}),
+  /* Back-focused, not glute-biased (Beck, 2026-11-30): the machine is a back extension; keep the back in the rotation. */
+  P(ex("be","45° back extension",3,"8–12","Back focus: feet straight, pad at the hip bones so you hinge at the hips. Hold a plate at the chest once bodyweight is easy.","Spine long and neutral, chin tucked. Lower under control, then come up to a straight line from head to heels. Don't arch past it at the top.",V.beb),
+    {}),
   ex("ha","Hip abduction",2,"15","Machine","Lean the torso 10–15° forward — that shifts load to glute medius, the upper and side glute.",V.ha)
 ];
 var LOWER_B = [
   P(ex("ht","Hip thrust / glute drive",4,"6–10","Machine","Ribs down, chin tucked. Squeeze at the top, don't arch.",V.ht),
-    {why:"The main glute lift: glutes drive every step up, so this is where lower-body strength pays off most on the stairs."}),
+    {}),
   ex("ha","Hip abduction",3,"12–15","Machine","Lean the torso 10–15° forward — that shifts load to glute medius, the muscle that stabilises your knee.",V.ha),
   ex("bh","Single-leg bridge hold (isometric)",3,"30–45 s / side","Floor, knees bent, one foot flat, heel dug in, other leg up. Hips level.","Press the heel into the floor and hold a straight line from knee to shoulder. About 5/10: hamstring working, never tugging. Rest 45 s. Note which side feels different.",null,
      "Gated on a quiet next day. Stop on anything sharp, or a tug in the back of the thigh that lingers. If it tugs, hold or skip it — nothing else backs off."),
   P(ex("lpB","Leg press, moderate",2,"10–12","Moderate — nowhere near a hard set. Saturday is tempo.","Knees track over toes. Never lock them out.",V.lp,
        "Keep this light. It is the day before the tempo climb."),
-    {why:"A light second dose of leg work that keeps the quads trained without costing Saturday's tempo."})
+    {})
 ];
 var LOWER_B_G = [
   LOWER_B[0], LOWER_B[1], LOWER_B[2],
   P(ex("ck","Cable kickback",2,"12–15 / side","Ankle cuff on a low cable. Hold the frame and lean slightly forward.","Brace, keep the hips square, and kick back and slightly out by squeezing the glute. Stop before the lower back arches.",V.ck),
-    {why:"Direct glute work that doesn't tire the quads the day before Saturday's tempo."})
+    {})
 ];
 /* Hamstring step from post week 7 (Beck, 2026-11-18): long-lever single-leg bridge hold, gated on
    the last three logged Friday holds being quiet (12/4, 12/11, 1/1 — travel removed 12/18 and
@@ -437,40 +445,41 @@ var LOWER_B_G7 = LOWER_B_G.map(function(x){
     "Floor, one foot flat with the heel about a foot further from the hips than before, other leg up. Hips level.",
     "Same hold, longer lever: press the heel down and hold a straight line from knee to shoulder. About 5/10, hamstring working, never tugging. Rest 45 s. Note which side feels different.",null,
     "Only if your last three logged holds (Fri 4 Dec, 11 Dec, 1 Jan) were all quiet the next day. If not, or if this one tugs, go back to the usual heel position. No curls, still."),
-    {why:"Hamstrings that only ever hold short get no stronger at length, which is where the old tears are. A longer lever loads them a little more, still without a curl."});
+    {});
 });
 var CORE_A = [
   ex("db","Dead bug",3,"10 / side","Floor","Ribs down, low back flat. Slow.",V.db),
-  ex("sp","Side plank",3,"30–45 s / side","Floor","Hips stacked, don't sag.",null)
+  ex("sp","Side plank",3,"30–45 s / side","Floor","Hips stacked, don't sag.",V.sp)
 ];
 var CORE_B = [
-  P(ex("fpl","Front plank",3,"30–45 s","Floor, forearms down","Ribs down, glutes squeezed, a straight line from head to heels. Bird dog is fine instead.",null),
-    {why:"Trains the whole trunk to hold a rigid line, which is what transfers to every heavy lift."}),
-  ex("sc","Suitcase carry",3,"40 m","One dumbbell","Don't lean away from the weight.",null),
+  P(ex("fpl","Front plank",3,"30–45 s","Floor, forearms down","Ribs down, glutes squeezed, a straight line from head to heels. Bird dog is fine instead.",V.fpl),
+    {}),
+  ex("sc","Suitcase carry",3,"40 m","One dumbbell","Don't lean away from the weight.",V.sc),
   ex("fc","Farmer's carry",3,"40 m","Heavy DBs or trap bar","Tall posture, shoulders down. Grip gives out first — that's fine.",V.fc)
 ];
 /* Daily, every day. Bodyweight / band work: log reps, weight optional. */
 function BW(x){ x.bw = true; return x; }
 var SHOULDER_DAILY = [
   BW(P(ex("ber","External rotation at the side",2,"15","Band or cable, elbow pinned to the ribs on a rolled towel","Slow on the return. Light, about 3/10.",V.ber),
-       {why:"Strengthens the rotator cuff muscles that steady the shoulder, so pressing and pulling stay comfortable."})),
-  BW(P(ex("sir","Internal rotation at the side",2,"15","Same setup, rotating inward. Keep it light.","Slow on the return. The front of the shoulder is where your twinges show up, so stay well under the load that bothers it.",null),
-       {why:"Balances the external rotation work with the muscles on the front of the shoulder."})),
-  BW(P(ex("ptr","Prone T-raise",2,"10","Face down on a bench, thumbs up, arms out to the sides","Lift only to torso height, never behind it. Very light or no weight.",null),
-       {why:"Strengthens the rear shoulder and upper back that keep the joint centred."})),
-  BW(P(ex("spl","Scapular pull",2,"10","Hang from the bar, arms straight","Just the shoulder blades move, down away from the ears. Elbows stay straight. Leads straight into the leg raises.",null),
-       {why:"Primes the shoulder blades to move properly before any hanging or pulling."}))
+       {})),
+  BW(P(ex("sir","Internal rotation at the side",2,"15","Same setup, rotating inward. Keep it light.","Slow on the return. The front of the shoulder is where your twinges show up, so stay well under the load that bothers it.",V.sir),
+       {})),
+  BW(P(ex("ptr","Prone T-raise",2,"10","Face down on a bench, thumbs up, arms out to the sides","Lift only to torso height, never behind it. Very light or no weight.",V.ptr,
+         "Lift to torso height only, whatever the video does: never behind the body."),
+       {})),
+  BW(P(ex("spl","Scapular pull",2,"10","Hang from the bar, arms straight","Just the shoulder blades move, down away from the ears. Elbows stay straight. Leads straight into the leg raises.",V.spl),
+       {}))
 ];
-var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set 1 centre, set 2 left, set 3 right.","Tilt the pelvis first, then bring the knees up without swinging. Wednesday is the progression day: when all three sets are clean at 15, go to straight knees, then add ankle weight. Other days stay at 3 × 10.",null,
+var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set 1 centre, set 2 left, set 3 right.","Tilt the pelvis first, then bring the knees up without swinging. Wednesday is the progression day: when all three sets are clean at 15, go to straight knees, then add ankle weight. Other days stay at 3 × 10.",V.hlr,
     "Part of the daily block (Beck, 2026-11-04). On Tue/Thu that puts them before the rows and pulldowns: if the heavy pulling feels weak, that's the first thing to check. Shoulder gate applies."),
-  {why:"The main ab movement of the block, done daily. The centre, left and right pattern covers the obliques too."}));
+  {}));
 
 /* Saturday yoga in the post block (Beck, 2026-11-04): the short session,
    after the tempo and core while warm. Same id as before: one history thread. */
 var YOGA_POST_EX = BW(P(ex("yoga","Yoga — 7 Minute Post-Run",1,"~8 min","Mat, quiet space",
   "After the tempo and core, while you're warm. Stretch at 5–6/10, never strain. Want the full 26-minute Heart And Hips practice instead? It fits on a deload Saturday.",V.yogas,
   "If downward dog comes up, put your hands on a bench or swap in child's pose. No chaturanga, no binds behind the back."),
-  {why:"Keeps hips and calves loose after a week of stairs and heavy legs, and the quiet few minutes are part of recovery."}));
+  {}));
 var YOGA_MIN_POST = 8;
 
 /* Warm-up and gentle stretching (Beck, 2026-11-18). Stretches at 3–4/10, slow
@@ -489,7 +498,7 @@ var STRETCH_SAT = [S_HF, S_SOL];
 var STRETCH_MIN = {3:7, 5:5, 6:2};
 var WARMUP_LOWER = [
   BW(ex("wul","Easy cardio warm-up",1,"3–5 min","StairMaster at L4–5 or a bike","Easy, just enough to warm up. It doesn't count toward stair volume.",null)),
-  BW(ex("wss","Bodyweight split squat",1,"5 / side","Floor, no bench","Slow and shallow to start, deeper by the last rep.",null))
+  BW(ex("wss","Bodyweight split squat",1,"5 / side","Floor, no bench","Slow and shallow to start, deeper by the last rep.",V.wss))
 ];
 var WARMUP_LOWER_MIN = 4;
 var STEAM_EX = BW(ex("stm","Steam room",1,"5–8 min","After the session, never before. Water before you go in and after.",
@@ -502,7 +511,7 @@ var STEAM_MIN = 8;
 var LAT_RAISE = P(ex("clr","Cable lateral raise",3,"12–15","Low cable, one arm at a time, D-handle. Light dumbbells if the cable is taken.",
   "Raise about 30° forward of straight out to the side, thumb slightly up, to just below shoulder height. Lower slowly over 2–3 seconds.",V.clr,
   "Very light: the side shoulder tires fast. Never above shoulder height, whatever the video does. Stop on any pinch. Scapular-plane explainer: "+V.clrs),
-  {why:"Wider shoulders make the waist look narrower. Kept light, low and in the scapular plane for the torn cuff."});
+  {});
 
 /* Shoulder gate, one tap (Beck, 2026-11-18). These lifts only progress after a "clean" mark on
    the last session; twinge, pain or no mark holds the weight. */
@@ -533,42 +542,53 @@ var YOGA_SHORT_EX = ex("yoga","Yoga — 7 Minute Post-Run",1,"~8 min","Mat, quie
   "Short version for rehearsal and taper Saturdays. Stretch at 5–6/10, never strain.",V.yogas,
   "If downward dog comes up, put your hands on a bench or swap in child's pose. No chaturanga.");
 
-/* One sentence per exercise on how it serves the climb or protects Beck's
-   shoulder — added 2026-10-12 at Beck's request. Keyed by exercise id. */
+/* How each exercise should feel when the form is right (Beck, 2026-11-30: replaces the
+   2026-10-12 "why it serves the climb" lines). Keyed by exercise id. */
 var WHY = {
-  csr:"Builds the upper back that holds you tall through 105 flights, and keeps back muscle on while the stairs do all the work on your legs.",
-  mcp:"Holds onto chest and arm muscle, which stairs never touch; neutral handles keep the load kind to your shoulder.",
-  mcp2:"A second weekly dose of the same chest work, so chest muscle gets maintained without any one session being heavy.",
-  scr:"Trains the mid-back and lats that drive your pull on the handrail, with the load supported so your shoulder isn't the stabiliser.",
-  pec:"Maintains chest muscle on a fixed path that is easier on the shoulder than a cable fly, as long as the handles stay in front of your torso line.",
-  fp:"Strengthens the rear shoulder and upper back that keep the shoulder joint centred, which is your insurance for the shoulder.",
-  fp2:"Same job as Monday: rear-shoulder and upper-back work that keeps the shoulder joint centred.",
-  fp3:"Same job as Monday: rear-shoulder and upper-back work that keeps the shoulder joint centred.",
-  er:"Light, controlled work for the rotator cuff muscles that steady the shoulder, so pressing and pulling stay comfortable.",
-  bh:"Loads the hamstrings gently with a hold instead of a curl or a stretch, keeping them strong for the stairs without provoking them.",
-  ht:"Glutes drive every step up; this keeps them strong without adding a single extra flight.",
-  be:"Strengthens the lower back and hips that keep you upright and hinged forward for 2,149 steps.",
-  ha:"Builds glute medius, which keeps your knees steady on every one-leg push-off up the stairs.",
-  cr:"Calves handle the push-off on every step, so strength here keeps them from fading on the upper floors.",
-  crx:"A daily dose of calf strength for the push-off on every step; small, cheap, and it adds up over a block.",
-  lpd:"Builds the lats and upper back that stairs never touch, which is most of what protects upper-body muscle during this block.",
-  lmp:"An angled press that keeps shoulder and upper-chest muscle working without taking the arm overhead.",
-  sar:"Works one side at a time to even out any left-right gap, and builds the back muscles you use to pull on the rail.",
-  sap:"A gentle way to train the lats with straight arms, supporting the pulling you do on the handrail.",
-  rpd:"Works the rear shoulders to balance all the pressing, which protects the front of the shoulder.",
-  cur:"Keeps biceps muscle, which you lean on for every handrail pull.",
-  rp:"Keeps triceps muscle without dips, so arm size stays balanced.",
-  lp:"Light leg work that holds quad and glute muscle between stair days without adding to the fatigue the stairs already create.",
-  msp:"Optional shoulder-muscle work, only if it's pain-free; the landmine press does the same job with less risk.",
-  apu:"Builds the lats and arms for pulling, the upper-body strength stairs don't give you; the assistance keeps it joint-friendly.",
-  fc:"Trains grip, upper back and trunk under load, a lot like staying tall and hauling on a rail for 25 minutes.",
-  db:"Teaches your deep core to hold ribs and pelvis steady while your legs work, so you don't sway and waste energy on stairs.",
-  sp:"Builds the side-of-trunk strength that keeps your hips level on every one-leg step.",
-  sc:"Trains your trunk to resist leaning to one side, which is what a long climb with a rail on one side asks of it.",
-  bpa:"Wakes up the upper back and rear shoulders so a pre-dawn shoulder isn't cold when you press and pull.",
-  ber:"A light warm-up for the rotator cuff before you load the shoulder.",
-  spl:"Primes the shoulder blades to move properly before any pulling.",
-  yoga:"Keeps hips and calves loose after a week of stairs, and the quiet half hour is part of recovery."
+  csr:"A squeeze between and just under the shoulder blades at the top, chest staying on the pad. Mostly in the arms or the top of the neck means you're pulling with the hands or shrugging.",
+  mcp:"Chest and the front of the shoulder push; the triceps finish the rep, and on neutral handles they do a lot of it, which is normal. Shoulder blades stay pressed into the pad. A pinch at the front of the left shoulder ends the set.",
+  mcp2:"Chest and the front of the shoulder push, triceps finish. Shoulder blades stay pressed into the pad. A pinch at the front of the left shoulder ends the set.",
+  scr:"The middle and sides of the back work, and the shoulder blades pull together at the end. The lower back stays quiet: if it's working, you're leaning back.",
+  pec:"A squeeze across the chest as the handles meet, arms just along for the ride. You should never feel a stretch at the front of the shoulder at the start.",
+  fp:"The back of the shoulders and between the shoulder blades, light, burning by the end. Nothing in the neck or the front of the shoulder.",
+  fp2:"The back of the shoulders and between the shoulder blades, light, burning by the end. Nothing in the neck or the front of the shoulder.",
+  fp3:"The back of the shoulders and between the shoulder blades, light, burning by the end. Nothing in the neck or the front of the shoulder.",
+  er:"A small, deep warmth at the back of the shoulder. The elbow stays still on the towel; if the whole arm swings, it's too heavy.",
+  bh:"Hamstrings and glutes working steadily, a firm hold at about 5/10. A tug, cramp or pull in the back of the thigh means stop.",
+  ht:"Glutes squeezing hard at the top, lower back quiet. Mostly lower back means the ribs have flared; mostly hamstrings, bring the feet a little closer.",
+  be:"The long muscles either side of the spine and the hips bring you up together. The back stays long and neutral, never arched at the top. The hamstrings stretch at the bottom without pulling sharply.",
+  ha:"A burn on the outside and top of the hip, toward the back pocket. Not at the front of the hip, and not on the outer thigh near the knee.",
+  cr:"A deep stretch in the calf at the bottom and a hard squeeze through the calf at the top, weight over the big toe. No bouncing out of the bottom.",
+  crx:"A deep stretch in the calf at the bottom and a hard squeeze through the calf at the top, weight over the big toe. No bouncing out of the bottom.",
+  lpd:"The sides of the back, under the armpits, pull the elbows down; the arms feel secondary. Shoulders stay down, away from the ears.",
+  lmp:"The front of the shoulder and upper chest press, while the kneeling-side glute and the abs hold you steady. A twinge at the front of the left shoulder ends the set.",
+  sar:"A stretch along the side of the back at the bottom, then a squeeze behind the shoulder blade as the elbow comes past the ribs.",
+  sap:"The lats, under the armpits, with the arms straight. Triceps only show up if the elbows bend.",
+  rpd:"The back of the shoulders and the upper back, a light burn. No shrugging into the neck.",
+  cur:"Biceps only. The elbows stay still at your sides and never drift behind the body. Shoulders rolling forward or a rock of the torso means it's too heavy.",
+  rp:"Triceps, strongest at full lockout. The elbows don't move and the shoulders stay down.",
+  lp:"Quads and glutes drive the plate while the lower back stays flat on the pad for the whole rep. If the hips curl up off the pad at the bottom, that's too deep.",
+  lpB:"Quads and glutes working, lower back flat on the pad, and plenty left in the tank at the end of each set.",
+  msq:"Quads working hard, glutes joining at the bottom, back and hips pinned to the pad. Knees and toes point the same way.",
+  bss:"A deep stretch in the front-leg glute at the bottom, with the front leg doing the work; the back leg is just for balance. Knee pain or a tug in the back of the thigh means ease off.",
+  ck:"A squeeze in the glute of the kicking leg with the hips square. The lower back stays out of it.",
+  msp:"The shoulders press smoothly with no pinch anywhere. Optional: any pinch and it's done for the day.",
+  apu:"The lats pull you up, and the lowering is slow and controlled. Shoulders stay down, away from the ears.",
+  fc:"Grip, upper back and trunk all working while you walk tall with the shoulders down.",
+  db:"The deep abs working to keep the lower back pressed into the floor while you breathe slowly. If the lower back lifts, shorten the reach.",
+  sp:"The side of the trunk and the side of the bottom hip working, with the body in one straight line and the shoulder stacked over the elbow.",
+  sc:"The side of the trunk opposite the weight works to hold you upright. You walk tall without leaning either way.",
+  fpl:"Abs and glutes working together to hold one straight line. No sag in the lower back, and no strain in the shoulders.",
+  bpa:"The upper back and back of the shoulders, with the shoulders drawn down rather than shrugged.",
+  ber:"A small, deep warmth at the back of the shoulder. The elbow stays still on the towel; if the whole arm swings, it's too heavy.",
+  sir:"Light work at the front of the shoulder with the elbow still on the towel. Anything sharp at the front means go lighter or stop.",
+  ptr:"Light work between and below the shoulder blades. No shrug into the neck and no pinch at the front.",
+  spl:"The shoulder blades slide down and together, lifting the body a little with straight arms. You feel it under the armpits and between the blades.",
+  hlr:"The lower abs curl the pelvis up first, so the abs do the work rather than the hip flexors yanking the legs. No swinging. On the side sets, the obliques on that side.",
+  clr:"The side of the shoulder burns. Nothing at the front of the shoulder or in the neck, and the hand stops below shoulder height.",
+  wss:"Legs and hips warming up and loosening; easy, nowhere near work.",
+  yoga:"Loose and easy, a gentle stretch, breathing slowly. Never a strain.",
+  yogs:"Loose and easy, a gentle stretch, breathing slowly. Never a strain."
 };
 
 // weekday 0=Sun..6=Sat
@@ -905,6 +925,15 @@ function topReps(reps){
 }
 
 var STEP = 5;   // smallest useful machine increment, lb
+/* Machine-specific increments (Beck, 2026-11-30): the leg press goes up in 20 lb; the
+   calf stack only has 15 / 30 / 50. */
+var STEPS = {lp:20, lpB:20};
+var LADDER = {crx:[15,30,50], cr:[15,30,50]};
+function stepFor(x, w){
+  var l = LADDER[x.id];
+  if(l){ for(var i=0;i<l.length;i++) if(l[i] > w) return l[i] - w; return null; }
+  return STEPS[x.id] || STEP;
+}
 
 /* Deliberate weight drops. Applies until a session is logged after the
    reset date, then normal double progression takes over from there. */
@@ -970,16 +999,26 @@ function suggestLoadBase(x, date, week, holdWhy){
                : week === 7 ? "Taper — same weight as last week, and stop well short."
                             : "Peak week holds load. You earned the jump; it waits until after the climb."};
   if(complete){
-    var pct = Math.round(STEP / w * 100);
+    var step = stepFor(x, w);
+    if(step == null)
+      return {kind:"hold", weight:w, from:prev.date, top:top,
+              why:"Top of the stack. Add reps or a pause at the top instead."};
+    var pct = Math.round(step / w * 100);
+    /* A ladder rung that doubles the load: build the current weight up first. */
+    if(LADDER[x.id] && pct > 50)
+      return {kind:"hold", weight:w, from:prev.date, top:top,
+              why:"The next pin is "+(w+step)+", "+(pct >= 100 ? "double" : "+"+pct+"%")+". Make "+w+" harder first: "+
+                  "work up to 20 reps with a 2-second pause at the top, then single-leg raises at "+w+
+                  ", then move to "+(w+step)+"."};
     /* A dumbbell rack jumps 10→15→20, so +5 is the only rung available —
        but at light weights that rung is a 50% jump. Climb it one set at a
        time instead of all at once. */
     if(pct > 15 && x.sets > 1)
-      return {kind:"top", weight:w + STEP, hold:w, topSets:1, from:prev.date, prevWeight:w, top:top, pct:pct,
-              why:"You hit "+top+" on every set at "+w+". But +"+STEP+" is a "+pct+"% jump here and the rack "+
-                  "has no smaller rung — so climb it one set at a time: "+(w+STEP)+" for set 1, "+w+
-                  " for the rest. One more set moves up each session until all "+x.sets+" are at "+(w+STEP)+"."};
-    return {kind:"up", weight:w + STEP, from:prev.date, prevWeight:w, top:top, pct:pct,
+      return {kind:"top", weight:w + step, hold:w, topSets:1, from:prev.date, prevWeight:w, top:top, pct:pct,
+              why:"You hit "+top+" on every set at "+w+". But +"+step+" is a "+pct+"% jump here and the rack "+
+                  "has no smaller rung — so climb it one set at a time: "+(w+step)+" for set 1, "+w+
+                  " for the rest. One more set moves up each session until all "+x.sets+" are at "+(w+step)+"."};
+    return {kind:"up", weight:w + step, from:prev.date, prevWeight:w, top:top, pct:pct,
             why:"You hit "+top+" on every set at "+w+"."};
   }
   return {kind:"hold", weight:w, from:prev.date, top:top,
@@ -1098,8 +1137,8 @@ function renderPostToday(root, date, e){
     ? {name:"Off week", hold:false, note:"The weeks of 9 and 16 Nov were called a wash. Nothing is prescribed and nothing is owed; week 1 starts Monday 23 Nov."}
     : POST_PHASES[pw-1];
   var base = pw === 0 ? POST_DAYS[0] : POST_DAYS[wd];
-  if(pw >= 2 && wd === 1) base = {gym:"Lower A — strength + glutes", list:LOWER_A_G, gymMin:69, stair:base.stair, liftFirst:base.liftFirst};
-  if(pw >= 2 && wd === 5) base = {gym:base.gym, list:(pw >= 7 ? LOWER_B_G7 : LOWER_B_G), gymMin:base.gymMin, stair:base.stair, liftFirst:base.liftFirst};
+  if(pw >= 2 && wd === 1) base = {gym:"Lower A — strength + glutes", list:LOWER_A_G, gymMin:45, stair:base.stair, liftFirst:base.liftFirst};
+  if(pw >= 2 && wd === 5) base = {gym:base.gym, list:(pw >= 7 ? LOWER_B_G7 : LOWER_B_G), gymMin:36, stair:base.stair, liftFirst:base.liftFirst};
   if(pw >= 2 && wd === 3) base = {gym:"Core block A + lateral raise", list:base.list.concat([LAT_RAISE]), gymMin:base.gymMin+6, stair:base.stair, liftFirst:base.liftFirst};
   var ov = POST_OVERRIDE[date] || {}, travel = TRAVEL[date];
   if(ov.session) ph = {name:"Optional return session", hold:false, note:ov.note};
@@ -1511,7 +1550,7 @@ function exCard(x, idx, date, e, isWarm){
   body.hidden = true;
   if(x.setup) body.appendChild(el("div","setup", esc(x.setup)));
   var whyTxt = x.why || WHY[x.id];
-  if(whyTxt) body.appendChild(el("p","why", "<strong>Why it's here:</strong> "+esc(whyTxt)));
+  if(whyTxt) body.appendChild(el("p","why", "<strong>How it should feel:</strong> "+esc(whyTxt)));
   if(x.cue)   body.appendChild(el("p","cue", esc(x.cue)));
   if(x.flag)  body.appendChild(el("div","flag", esc(x.flag)));
   if(x.v){
@@ -1531,7 +1570,7 @@ function exCard(x, idx, date, e, isWarm){
         'Pick a load you can do <strong>all '+x.sets+' sets</strong> at the bottom of the range with clean form. '+
         'Go lighter than feels right — changing it mid-session is correct. Whatever you log becomes the target next time.</div>';
     } else {
-      var ttl = sg.kind === "up"  ? "Go up — add "+STEP
+      var ttl = sg.kind === "up"  ? (sg.prevWeight != null ? "Go up — add "+(sg.weight - sg.prevWeight) : "Go up")
               : sg.kind === "top" ? "Move one set up"
               : sg.kind === "down" ? "Drop to"
               : "Hold";
@@ -2016,7 +2055,7 @@ function boot(){
 }
 /* Keep BUILD in step with CACHE in sw.js. The footer shows both; if they
    differ the page is stale and the new version is still on its way. */
-var BUILD = "v37";
+var BUILD = "v38";
 function showCacheVersion(){
   if(!("caches" in window)) return;
   caches.keys().then(function(keys){
