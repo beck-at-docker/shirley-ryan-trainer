@@ -395,12 +395,14 @@ var UPPER_A_P = [
   ex("fp","Face pull",3,"15–20","Rope, high anchor","To the forehead, thumbs back. Light — this is a health exercise.",V.fp)
 ];
 var UPPER_B_P = [
-  ex("lpd","Lat pulldown",4,"6–10","Neutral grip","Pull to the collarbone. Lead with the elbows, not the hands.",V.lpd),
+  /* 4 -> 3 sets (Beck, 2026-12-03): shoulder load; 85 x 15 was above the range, so 90 from Thu 12/10. */
+  ex("lpd","Lat pulldown",3,"6–10","Neutral grip. 90 from Thu 10 Dec.","Pull to the collarbone. Lead with the elbows, not the hands.",V.lpd),
   ex("lmp","Landmine press",3,"6–10 / side","Half-kneeling, one side at a time","Press up and slightly forward. Ribs down, glute squeezed on the kneeling side.",V.lmp,
      "Shoulder gate: progress only after a clean shoulder note on this lift."),
   ex("sar","Single-arm row",3,"8–10 / side","Cable or machine","Let the shoulder blade travel at the bottom, then pull.",V.sar),
   /* Straight-arm pulldown dropped 2026-11-18 (Beck): Thursday has to finish by 5:15, and it overlaps the lat pulldown most. */
-  ex("rpd","Reverse pec deck",3,"15","Machine","Light. Thumbs up, squeeze the rear delts.",V.rpd),
+  /* Reverse pec deck dropped from Thursday (Beck, 2026-12-03): with the daily block it made 10 sets on the
+     back of the shoulder. Face pull, T-raise and external rotation still cover it. */
   ex("cur","Cable curl (or incline DB curl)",2,"10–12","Low cable, bar or single handle. Incline dumbbell is the alternative.","No swinging. Elbows stay at your sides.",V.cur,
      "On the incline bench, keep it shallow so the arms hang no further back than the body: a deep stretch behind the torso line is out for the shoulder."),
   ex("rp","Rope pushdown",2,"12–15","Cable — not dips","Elbows locked to your sides.",V.rp),
@@ -466,11 +468,10 @@ var SHOULDER_DAILY = [
        {})),
   BW(P(ex("ptr","Prone T-raise",2,"10","Face down on a bench, thumbs up, arms out to the sides","Lift only to torso height, never behind it. Very light or no weight.",V.ptr,
          "Lift to torso height only, whatever the video does: never behind the body."),
-       {})),
-  BW(P(ex("spl","Scapular pull",2,"10","Hang from the bar, arms straight","Just the shoulder blades move, down away from the ears. Elbows stay straight. Leads straight into the leg raises.",V.spl),
        {}))
+  /* Scapular pull dropped (Beck, 2026-12-03): the leg raises start from an active hang instead. */
 ];
-var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set 1 centre, set 2 left, set 3 right.","Tilt the pelvis first, then bring the knees up without swinging. Wednesday is the progression day: when all three sets are clean at 15, go to straight knees, then add ankle weight. Other days stay at 3 × 10.",V.hlr,
+var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set 1 centre, set 2 left, set 3 right.","Start from an active hang: shoulder blades pulled down, and keep them there for the whole set. Tilt the pelvis first, then bring the knees up without swinging. Wednesday is the progression day: when all three sets are clean at 15, go to straight knees, then add ankle weight. Other days stay at 3 × 10.",V.hlr,
     "Part of the daily block (Beck, 2026-11-04). On Tue/Thu that puts them before the rows and pulldowns: if the heavy pulling feels weak, that's the first thing to check. Shoulder gate applies."),
   {}));
 
@@ -614,13 +615,14 @@ var POST_DAYS = {
   1:{gym:"Lower A — strength",       list:LOWER_A,    gymMin:60, stair:"p-none"},
   2:{gym:"Upper A",                  list:UPPER_A_P,  gymMin:38, stair:"p-easy", liftFirst:true},
   3:{gym:"Core block A",             list:CORE_A,     gymMin:10, stair:"p-intervals"},
-  4:{gym:"Upper B",                  list:UPPER_B_P,  gymMin:39, stair:"p-easy", liftFirst:true},
+  4:{gym:"Upper B",                  list:UPPER_B_P,  gymMin:31, stair:"p-easy", liftFirst:true},
   5:{gym:"Lower B — glutes",         list:LOWER_B,    gymMin:50, stair:"p-none"},
   6:{gym:"Core + carries",           list:CORE_B,     gymMin:12, stair:"p-tempo"},
   0:{gym:null, list:[], gymMin:0, stair:"p-rest"}
 };
 var SHOULDER_MIN = 5, HLR_MIN = 3, CALF_MIN = 3;
-var CALF_DAILY = ex("crx","Standing calf raise",2,"12–15","Machine, or bodyweight off a step edge if none free","Full stretch at the bottom, pause at the top.",V.cr);
+var CALF_DAILY = ex("crx","Standing calf raise",2,"12–15","Machine, or bodyweight off a step edge if none free","Full stretch at the bottom, pause at the top.",V.cr,
+  "Stack jumps 15 → 30 (2026-12-03): stay at 15 on two legs with a 2-s pause at the top and 3-s lowering, up to 2 × 20. Then two up, one down (rise on both, lower on one over 3–4 s). Then full single-leg.");
 
 /* Per-date overrides (Beck, 2026-11-18). Travel days are off. Malvern (Thanksgiving)
    has an elliptical and, it turns out, a gym (Beck, 2026-11-26). Wk 4's benchmark moves off the Ames drive day. */
@@ -746,7 +748,7 @@ function postStairBase(kind, week){
     hard:false };
   if(kind==="p-easy") return {
     title:"Easy — 70 flights", flights:70, level:6, min:mins(70,6),
-    recipe:"<strong>70 flights at level 6</strong> (45 spm), after the lifting. Recovery, not progress: it should feel like you could do it again. <strong>Glute cue:</strong> stand tall, hands off the rails, and push through the whole foot until the hip is fully straight.",
+    recipe:"<strong>70 flights at level 6</strong> (45 spm), after the lifting. Recovery, not progress: it should feel like you could do it again. <strong>Glute cue:</strong> stand tall, hands off the rails, and push through the whole foot until the hip is fully straight.<br><strong>Exit:</strong> if RPE goes above 5 before the end, stop at 50 and log it. 70 is the ceiling, never a target to beat.",
     hard:false };
   if(kind==="p-intervals"){
     if(short) return {title:"Quality #1 — short intervals", flights:65, level:11, min:22,
@@ -762,7 +764,7 @@ function postStairBase(kind, week){
       recipe:"<strong>Timed: 100 flights straight at level 8.</strong> No warm-up flights beyond two minutes easy, start the clock at L8 and don't change the level. Log the time, average bpm and RPE. Compare with ~29 min (the September reference) and, in week 8, with week 4.",
       hard:true};
     if(week<=2) return {title:"Quality #2 — short tempo", flights:70, level:8, min:23,
-      recipe:"10 at <strong>L5</strong> → <strong>50 continuous at L8</strong> → 10 at L4. <em>70 flights — ramp size.</em>",
+      recipe:"10 at <strong>L5</strong> → <strong>50 continuous at L8</strong> → 10 at L4. <em>70 flights — ramp size.</em><br><strong>Exit:</strong> check in at 30 at L8 — carry on to 50 only if RPE is 7 or lower. If L8 reaches RPE 7 before 30, drop to L5 right then. Either way, finish with 10 at L4.",
       hard:true};
     return {title:"Quality #2 — tempo", flights:90, level:8, min:29,
       recipe:"10 at <strong>L5</strong> → <strong>70 continuous at L8</strong> (comfortably hard — 3–4 words of speech) → 10 at L4. <em>90 flights.</em><br>"+
@@ -1924,7 +1926,7 @@ function renderPostPlan(root){
   for(var j=0;j<rows.length;j++) h += '<tr><td class="wk">'+rows[j][0]+'</td><td>'+rows[j][1]+'</td><td>'+rows[j][2]+'</td></tr>';
   t2.innerHTML = h + "</tbody>";
   sc2.appendChild(t2); wk.appendChild(sc2);
-  wk.appendChild(el("div","notice","<strong>Every day:</strong> the daily block, ~11 min: shoulder work, hanging leg raises 3 × 10, standing calf raise 2 × 12–15."));
+  wk.appendChild(el("div","notice","<strong>Every day:</strong> the daily block, ~9 min: shoulder work, hanging leg raises 3 × 10, standing calf raise 2 × 12–15."));
   wk.appendChild(el("div","notice","<strong>Warm-up and stretching:</strong> a 4-min warm-up before Lower A and Lower B; gentle stretches after Wed core (~7 min), after Lower B (~5 min) and before Saturday yoga (~2 min); optional yoga on Sunday."));
   root.appendChild(wk);
 
@@ -2055,7 +2057,7 @@ function boot(){
 }
 /* Keep BUILD in step with CACHE in sw.js. The footer shows both; if they
    differ the page is stale and the new version is still on its way. */
-var BUILD = "v38";
+var BUILD = "v39";
 function showCacheVersion(){
   if(!("caches" in window)) return;
   caches.keys().then(function(keys){
