@@ -478,7 +478,7 @@ var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set
 /* Saturday yoga in the post block (Beck, 2026-11-04): the short session,
    after the tempo and core while warm. Same id as before: one history thread. */
 var YOGA_POST_EX = BW(P(ex("yoga","Yoga — 7 Minute Post-Run",1,"~8 min","Mat, quiet space",
-  "After the tempo and core, while you're warm. Stretch at 5–6/10, never strain. Want the full 26-minute Heart And Hips practice instead? It fits on a deload Saturday.",V.yogas,
+  "After the core and the tempo, while you're warm. Stretch at 5–6/10, never strain. Want the full 26-minute Heart And Hips practice instead? It fits on a deload Saturday.",V.yogas,
   "If downward dog comes up, put your hands on a bench or swap in child's pose. No chaturanga, no binds behind the back."),
   {}));
 var YOGA_MIN_POST = 8;
@@ -1242,15 +1242,9 @@ function renderPostToday(root, date, e){
     for(var j=0;j<plan.list.length;j++) s3.appendChild(exCard(plan.list[j], j, date, e, false));
     root.appendChild(s3);
   }
-  var showStairs = st.flights > 0 || wd === 0;
-  if(plan.liftFirst){
-    gymBlock();
-    root.appendChild(stairsBlock(date, e, st, n++));
-  } else {
-    if(showStairs) root.appendChild(stairsBlock(date, e, st, n++));
-    if(plan.gym) gymBlock();
-    if(!showStairs) root.appendChild(stairsBlock(date, e, st, n++));
-  }
+  /* Stairs always come last, after the gym work (Beck, 2026-12-03); stretching and yoga follow as the cool-down. */
+  if(plan.gym) gymBlock();
+  root.appendChild(stairsBlock(date, e, st, n++));
 
 
   /* ---- gentle stretching: Wed after core, Fri after Lower B, Sat before yoga ---- */
@@ -2057,7 +2051,7 @@ function boot(){
 }
 /* Keep BUILD in step with CACHE in sw.js. The footer shows both; if they
    differ the page is stale and the new version is still on its way. */
-var BUILD = "v39";
+var BUILD = "v40";
 function showCacheVersion(){
   if(!("caches" in window)) return;
   caches.keys().then(function(keys){
