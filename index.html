@@ -472,7 +472,7 @@ var SHOULDER_DAILY = [
   /* Scapular pull dropped (Beck, 2026-12-03): the leg raises start from an active hang instead. */
 ];
 var HLR_EX = BW(P(ex("hlr","Hanging leg raises",3,"10","Bar hang, bent knee. Set 1 centre, set 2 left, set 3 right.","Start from an active hang: shoulder blades pulled down, and keep them there for the whole set. Tilt the pelvis first, then bring the knees up without swinging. Wednesday is the progression day: when all three sets are clean at 15, go to straight knees, then add ankle weight. Other days stay at 3 × 10.",V.hlr,
-    "Part of the daily block (Beck, 2026-11-04). On Tue/Thu that puts them before the rows and pulldowns: if the heavy pulling feels weak, that's the first thing to check. Shoulder gate applies."),
+    "Part of the daily block (Beck, 2026-11-04). On Tue/Thu that puts them before the rows and pulldowns: if the heavy pulling feels weak, that's the first thing to check. Shoulder gate applies. Ab alert (12/8): stop at the first ab twinge, no extra sets. A bulge, pain when you cough or strain, or a twinge that's getting worse: stop them and get it checked."),
   {}));
 
 /* Saturday yoga in the post block (Beck, 2026-11-04): the short session,
@@ -704,7 +704,7 @@ function stairKindFor(wd, week){
 /* Target effort in RPE (1–10), shown beside the bpm band — Beck's request
    2026-10-13. RPE is the primary signal; bpm is the cross-check. */
 function rpeTarget(kind, week){
-  if(kind==="p-easy" || kind==="p-ellip") return "5 or lower";
+  if(kind==="p-easy" || kind==="p-ellip" || kind==="p-covid") return "5 or lower";
   if(kind==="p-return") return "3–4";
   if(kind==="p-intervals") return "8 or lower on the L11 pushes, 4 or less on the L4 recoveries";
   if(kind==="p-tempo") return week===4 || week===8 ? "as hard as you can hold for 100 flights" : "about 7 — comfortably hard, 3–4 words of speech";
@@ -722,6 +722,12 @@ function stairSession(kind, week){
   if(r){ st.rpe = r; st.recipe = '<strong>Target effort: RPE '+r+'.</strong> ' + st.recipe; }
   return st;
 }
+/* Covid return mode (check-in 2026-12-08, Beck): from Wed 12/9 every stair day is
+   effort-led and easy. Set COVID_RETURN_END to the first normal date once one full
+   70 at L6 lands at RPE <= 5; quality sessions then restart at ramp size. */
+var COVID_RETURN_FROM = "2026-12-09", COVID_RETURN_END = null;
+var COVID_KINDS = {"p-easy":1, "p-intervals":1, "p-tempo":1};
+function inCovidReturn(date){ return date >= COVID_RETURN_FROM && (!COVID_RETURN_END || date < COVID_RETURN_END); }
 /* Post-SkyRise stair sessions. `week` is the POST week (1–8). Flights never
    exceed 100; level, speed and shorter rests are the only dials. */
 function postStairBase(kind, week){
@@ -745,6 +751,12 @@ function postStairBase(kind, week){
   if(kind==="p-ellip") return {
     title:"Easy elliptical — optional", flights:0, level:4, min:25,
     recipe:"<strong>About 25 minutes on the elliptical, easy</strong> (RPE 5 or lower), in place of the easy stairs. It has no step mechanics, so it counts as easy aerobic work, not stair volume. Use the fixed handles or let the arms hang free: don't pump the moving arms against the left shoulder. Skip it if you're still tired.",
+    hard:false };
+  if(kind==="p-covid") return {
+    title:"Covid return — easy, by effort", flights:70, level:5, min:mins(70,5),
+    recipe:"<strong>Up to 70 flights at whatever level keeps you at RPE 5 or lower</strong>, usually L4–5 for now. "+
+           "<strong>Stop at RPE 6, HR 170 or a side stitch</strong>, whichever comes first, and log where you stopped. "+
+           "No intervals, no tempo until one full 70 at L6 lands at RPE 5 or lower. If you feel worse the day after than during, cut back further.",
     hard:false };
   if(kind==="p-easy") return {
     title:"Easy — 70 flights", flights:70, level:6, min:mins(70,6),
@@ -1148,6 +1160,7 @@ function renderPostToday(root, date, e){
   else if(ov.stair) base = {gym:base.gym, list:base.list, gymMin:base.gymMin, stair:ov.stair, liftFirst:base.liftFirst};
   var plan = {gym:base.gym, gymMin:base.gymMin, stair:base.stair, liftFirst:!!base.liftFirst,
     list:base.list.map(function(x){ var c={}; for(var k in x) c[k]=x[k]; c.sets=postSets(x, pw); return c; })};
+  if(inCovidReturn(date) && COVID_KINDS[plan.stair]) plan.stair = "p-covid";
   var st = stairSession(plan.stair, pw);
   var lowerDay = !!plan.gym && (wd === 1 || wd === 5);
   var stretchList = ov.stretch ? STRETCH_WED : wd === 3 ? STRETCH_WED : wd === 6 ? STRETCH_SAT : (wd === 5 && plan.gym) ? STRETCH_FRI : null;
@@ -2051,7 +2064,7 @@ function boot(){
 }
 /* Keep BUILD in step with CACHE in sw.js. The footer shows both; if they
    differ the page is stale and the new version is still on its way. */
-var BUILD = "v40";
+var BUILD = "v41";
 function showCacheVersion(){
   if(!("caches" in window)) return;
   caches.keys().then(function(keys){
